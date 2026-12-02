@@ -8,7 +8,7 @@ window.CONFIG = {
   // Número de WhatsApp que recibe las consultas.
   // Solo números, con código de país y sin el 15.
   // Argentina: 549 + característica + número. Ej: 5491123456789
-  whatsapp: "5490000000000",
+  whatsapp: "5493454200782",
 
   // Instagram (opcional). Dejalo "" si no querés mostrarlo.
   instagram: "",
