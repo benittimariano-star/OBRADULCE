@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obra Dulce | Panadería y repostería artesanal</title>
+  <meta name="description" content="Tortas, tartas y pan artesanal. Armá tu pedido y consultanos por WhatsApp.">
+  <link rel="icon" href="assets/icono.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Obra Dulce, inicio">
+      <img src="assets/icono.png" alt="" width="44" height="44">
+      <span>Obra Dulce</span>
+    </a>
+    <button class="boton-pedido" id="abrirPedido" type="button" aria-haspopup="dialog">
+      Mi pedido <span class="contador" id="contador" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main id="inicio">
+    <section class="portada">
+      <div class="portada-texto">
+        <h1>Tortas, tartas y pan, hechos en casa.</h1>
+        <p>Elegí lo que te tienta, armá tu pedido y mandanos la consulta por WhatsApp. Te respondemos con disponibilidad y fecha de entrega.</p>
+        <a class="boton boton-principal" href="#catalogo">Ver productos</a>
+      </div>
+      <img class="portada-logo" src="assets/logo.png" alt="Logo de Obra Dulce, panadería y repostería artesanal" width="360" height="360">
+    </section>
+
+    <section class="catalogo" id="catalogo" aria-labelledby="tituloCatalogo">
+      <div class="catalogo-cabecera">
+        <h2 id="tituloCatalogo">Productos</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+      </div>
+      <div class="estado" id="estado" role="status">Cargando productos…</div>
+      <ul class="grilla" id="grilla"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Obra Dulce</strong>, panadería y repostería artesanal.</p>
+    <p class="pie-links" id="pieLinks"></p>
+  </footer>
+
+  <!-- Pedido -->
+  <dialog class="pedido" id="pedido" aria-labelledby="tituloPedido">
+    <div class="pedido-cabecera">
+      <h2 id="tituloPedido">Mi pedido</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar pedido">×</button>
+    </div>
+    <div class="pedido-cuerpo">
+      <ul class="items" id="items"></ul>
+      <p class="pedido-vacio" id="pedidoVacio">Todavía no agregaste productos. Elegí alguno del catálogo y aparece acá.</p>
+
+      <form class="datos" id="datos" novalidate>
+        <div class="total">
+          <span>Total estimado</span>
+          <strong id="total">$ 0</strong>
+        </div>
+        <p class="nota" id="notaConsultar" hidden>Algunos productos tienen precio a consultar y no suman al total.</p>
+
+        <label>Nombre
+          <input name="nombre" id="nombre" autocomplete="name" required>
+        </label>
+        <label>Fecha de entrega
+          <input name="fecha" id="fecha" type="date">
+        </label>
+        <fieldset>
+          <legend>Entrega</legend>
+          <label class="opcion"><input type="radio" name="entrega" value="Retiro" checked> Retiro</label>
+          <label class="opcion"><input type="radio" name="entrega" value="Envío"> Envío</label>
+        </fieldset>
+        <label id="campoDireccion" hidden>Dirección de envío
+          <input name="direccion" id="direccion" autocomplete="street-address">
+        </label>
+        <label>Comentarios
+          <textarea name="comentarios" id="comentarios" rows="3" placeholder="Dedicatoria, sabores, alergias…"></textarea>
+        </label>
+        <p class="error" id="errorPedido" role="alert" hidden></p>
+        <button class="boton boton-whatsapp" type="submit">Enviar consulta por WhatsApp</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Galería -->
+  <dialog class="galeria" id="galeria" aria-labelledby="tituloGaleria">
+    <div class="galeria-cabecera">
+      <h2 id="tituloGaleria"></h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar fotos">×</button>
+    </div>
+    <div class="galeria-foto">
+      <button class="flecha" type="button" id="anterior" aria-label="Foto anterior">‹</button>
+      <img id="fotoGrande" alt="">
+      <button class="flecha" type="button" id="siguiente" aria-label="Foto siguiente">›</button>
+    </div>
+    <div class="miniaturas" id="miniaturas"></div>
+  </dialog>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
